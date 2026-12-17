@@ -1,0 +1,33 @@
+# Units: mm, N, tonne, s.  E in MPa, density in tonne/mm^3 (steel 7.85e-9, aluminium ~2.7e-9).
+name = "my_part"
+
+[material]
+name = "Aluminium 6061-T6 (example values)"
+E_MPa = 68900.0
+nu = 0.33
+rho_t_mm3 = 2.70e-9
+source = "REPLACE with a cited datasheet or handbook value"
+
+[parameters]            # each design variable: name = [low, high]
+width     = [15.0, 40.0]
+thickness = [3.0, 10.0]
+
+[mesh]
+h = 3.0                 # run `verify`: if f1 changes > ~1 % at h/1.5, use a smaller h
+curvature = 16
+
+[target]
+f1_min_hz = 400.0       # justify this from the excitation your part sees
+margin = 0.02
+
+[sweep]
+n_log2 = 6              # 64 designs; use ~10-20 per parameter or more
+seed = 1
+workers = 2
+
+# Optional lumped payload (sensor, motor, accessory...) rigidly tied to a circular patch of a flat face.
+# [[payload]]
+# mass_kg = 0.2
+# cg = [-30.0, 0.0, 70.0]
+# inertia_t_mm2 = [0.05, 0.05, 0.05]      # about the CG; omit for a point mass
+# patch = { axis = "x", coord = 0.0, center = [0.0, 70.0], radius = 6.0 }

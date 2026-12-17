@@ -1,0 +1,14 @@
+{
+  "design": {
+    "rib_t": 2.76,
+    "base_t": 9.33,
+    "rib_h": 39.42
+  },
+  "fea_f1_hz": 204.4635,
+  "fea_f1_fine_hz": 204.2284,
+  "fea_mass_g": 351.44880369035644,
+  "pred_f1_hz": 204.01299765143767,
+  "pred_error_pct": -0.22033387306895635,
+  "target_hz": 200.0,
+  "meets_target": true
+}

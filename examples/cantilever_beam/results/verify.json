@@ -1,0 +1,38 @@
+{
+  "verdict": "PASS",
+  "rows": [
+    {
+      "point": {
+        "length": 200.0,
+        "thickness": 5.5
+      },
+      "f1_h": 112.3128,
+      "f1_fine": 112.3012,
+      "mesh_change_pct": 0.010329364245431627,
+      "analytic_hz": 112.114360455453,
+      "error_vs_analytic_pct": 0.17699743702845883
+    },
+    {
+      "point": {
+        "length": 150.0,
+        "thickness": 3.0
+      },
+      "f1_h": 109.0843,
+      "f1_fine": 109.0558,
+      "mesh_change_pct": 0.026133410602646734,
+      "analytic_hz": 108.71695559316653,
+      "error_vs_analytic_pct": 0.33789063060973845
+    },
+    {
+      "point": {
+        "length": 250.0,
+        "thickness": 8.0
+      },
+      "f1_h": 104.4789,
+      "f1_fine": 104.4718,
+      "mesh_change_pct": 0.006796092342620241,
+      "analytic_hz": 104.36827736943988,
+      "error_vs_analytic_pct": 0.10599258064645234
+    }
+  ]
+}

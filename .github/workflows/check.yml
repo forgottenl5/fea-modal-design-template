@@ -1,0 +1,20 @@
+name: check
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: System packages
+        run: sudo apt-get update && sudo apt-get install -y calculix-ccx libglu1-mesa libxft2 libxinerama1 libxcursor1
+      - name: Python packages
+        run: pip install -r requirements.txt
+      - name: Environment
+        run: python -m fea_kit doctor
+      - name: Fast tests (cantilever vs textbook, starter part)
+        run: pytest -q
+      - name: Bracket regression (204.44 Hz)
+        run: pytest -q -m slow

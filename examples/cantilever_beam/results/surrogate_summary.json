@@ -1,0 +1,60 @@
+{
+  "n_designs": 32,
+  "parameters": {
+    "length": [
+      150.0,
+      250.0
+    ],
+    "thickness": [
+      3.0,
+      8.0
+    ]
+  },
+  "f1_hz": {
+    "best_model": "Gaussian process",
+    "table": [
+      {
+        "model": "Quadratic",
+        "MAE": 2.4105,
+        "MAPE_pct": 2.3615,
+        "worst_pct": 16.99
+      },
+      {
+        "model": "Gaussian process",
+        "MAE": 0.2059,
+        "MAPE_pct": 0.1676,
+        "worst_pct": 2.6966
+      },
+      {
+        "model": "XGBoost",
+        "MAE": 13.3223,
+        "MAPE_pct": 11.2809,
+        "worst_pct": 63.605
+      }
+    ]
+  },
+  "mass_g": {
+    "best_model": "Quadratic",
+    "table": [
+      {
+        "model": "Quadratic",
+        "MAE": 0.0,
+        "MAPE_pct": 0.0,
+        "worst_pct": 0.0004
+      },
+      {
+        "model": "Gaussian process",
+        "MAE": 0.0161,
+        "MAPE_pct": 0.025,
+        "worst_pct": 0.3749
+      },
+      {
+        "model": "XGBoost",
+        "MAE": 6.3004,
+        "MAPE_pct": 7.6781,
+        "worst_pct": 32.7587
+      }
+    ]
+  },
+  "valid_only_inside_parameter_ranges": true
+}

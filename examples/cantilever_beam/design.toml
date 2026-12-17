@@ -1,0 +1,28 @@
+# Steel cantilever strip, 10 mm wide. Lightest strip with f1 >= 150 Hz. Units: mm, N, tonne, s.
+name = "cantilever_beam"
+
+[material]
+name = "Structural steel (generic textbook values)"
+E_MPa = 200000.0
+nu = 0.30
+rho_t_mm3 = 7.85e-9
+source = "generic values used for the self-check; not a specific grade"
+
+[parameters]
+length    = [150.0, 250.0]
+thickness = [3.0, 8.0]
+
+[mesh]
+h = 2.0
+curvature = 0           # flat faces only
+
+[target]
+f1_min_hz = 150.0
+margin = 0.02
+objective = "mass"
+verify_tol_pct = 2.0
+
+[sweep]
+n_log2 = 5              # 32 designs: a few minutes
+seed = 7
+workers = 2

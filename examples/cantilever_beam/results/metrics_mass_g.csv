@@ -1,0 +1,4 @@
+model,MAE,MAPE_pct,worst_pct
+Quadratic,0.0,0.0,0.0004
+Gaussian process,0.0161,0.025,0.3749
+XGBoost,6.3004,7.6781,32.7587

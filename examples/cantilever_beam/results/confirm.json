@@ -1,0 +1,13 @@
+{
+  "design": {
+    "length": 150.02,
+    "thickness": 4.21
+  },
+  "fea_f1_hz": 152.9314,
+  "fea_f1_fine_hz": 152.9118,
+  "fea_mass_g": 49.57935970000002,
+  "pred_f1_hz": 153.0598506761751,
+  "pred_error_pct": 0.08399234962546132,
+  "target_hz": 150.0,
+  "meets_target": true
+}

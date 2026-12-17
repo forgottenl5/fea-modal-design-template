@@ -1,0 +1,34 @@
+# Accessory bracket. Units: mm, N, tonne, s. E in MPa, density in tonne/mm^3.
+name = "accessory_bracket"
+
+[material]
+name = "Cast aluminium A356-T6"
+E_MPa = 71000.0
+nu = 0.33
+rho_t_mm3 = 2.67e-9
+source = "TO VERIFY against a primary source (ASM Handbook Vol. 2 or a foundry datasheet)"
+
+[parameters]            # name = [low, high]; sampled and optimised inside these bounds only
+rib_t  = [2.0, 12.0]    # rib thickness
+base_t = [4.0, 12.0]    # base plate thickness
+rib_h  = [5.0, 40.0]    # rib height above the base plate
+
+[mesh]
+h = 3.0                 # element size, chosen by a convergence study (mode 1 ~0.1-0.7 % high vs finer)
+curvature = 16          # elements per full circle on curved faces
+
+[target]
+f1_min_hz = 200.0       # 2nd-order excitation of a 4-cylinder engine at 6000 rpm
+margin = 0.02           # surrogate must predict >= 204 Hz
+objective = "mass"      # minimise mass subject to f1 >= target
+
+[sweep]
+n_log2 = 8              # 2^8 = 256 Sobol designs
+seed = 20261008
+workers = 3             # ~1.6 GB RAM per solve at h = 3 mm
+
+[[payload]]             # ASSUMED generic accessory: 0.5 kg, solid-cylinder inertia. Not a real part.
+mass_kg = 0.5
+cg = [-110.0, 0.0, 30.0]
+inertia_t_mm2 = [0.9, 1.05, 1.05]   # Ixx, Iyy, Izz about the CG (tonne*mm^2)
+patch = { axis = "x", coord = -60.0, center = [0.0, 30.0], radius = 25.0 }

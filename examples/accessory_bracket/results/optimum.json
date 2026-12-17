@@ -1,0 +1,14 @@
+{
+  "target_hz": 200.0,
+  "margin": 0.02,
+  "design": {
+    "rib_t": 2.76,
+    "base_t": 9.33,
+    "rib_h": 39.42
+  },
+  "pred_f1_hz": 204.01299765143767,
+  "pred_mass_g": 351.4495074921153,
+  "parameters_at_box_edge": [],
+  "lightest_sampled_meeting_target_g": 356.5812,
+  "lightest_sampled_meeting_target_with_margin_g": 365.3617
+}

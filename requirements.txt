@@ -1,0 +1,12 @@
+build123d
+gmsh
+numpy
+scipy
+pandas
+scikit-learn
+xgboost
+matplotlib
+joblib
+pytest
+tomli; python_version < "3.11"
+# System (Ubuntu / WSL2):  sudo apt install calculix-ccx libglu1-mesa
